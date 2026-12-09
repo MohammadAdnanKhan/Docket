@@ -60,7 +60,7 @@ export default function BulkBar({ ids, onClear }: { ids: number[]; onClear: () =
         {kind === "due_date" && (
           <input type="date" value={due} onChange={(e) => setDue(e.target.value)} aria-label="Due date" />
         )}
-        <button className="btn btn--saffron" onClick={() => apply.mutate()} disabled={apply.isPending}>
+        <button className="btn btn--accent" onClick={() => apply.mutate()} disabled={apply.isPending}>
           {apply.isPending ? "Applying…" : `Apply to ${ids.length}`}
         </button>
         <button className="bulkbar__clear" onClick={onClear}>

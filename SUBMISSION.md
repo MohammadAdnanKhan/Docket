@@ -2,8 +2,8 @@
 
 ## Links
 
-- **GitHub repository:** <public repo URL>
-- **Live application:** <deployed URL>
+- **GitHub repository:** https://github.com/MohammadAdnanKhan/Docket
+- **Live application:** https://docket-zeta-six.vercel.app
 
 ## Notes for the reviewer
 
@@ -16,18 +16,19 @@
     and the drawer says why.
   - Select a mix of tasks and bulk "Move to In Review": the result lists each task, changed or
     rejected with the reason.
-  - As Leo, dismiss an alert, then (as Maya) change that task's due date: the alert comes back.
+  - As Tom, dismiss an alert, then (as Sarah) change that task's due date: the alert comes back.
 - Run locally without a database server: see [README.md](README.md).
 
 ## Demo credentials
 
 | Role | Email | Password |
 |------|-------|----------|
-| Manager | maya@example.com | docket-demo |
-| Member | leo@example.com | docket-demo |
+| Manager | sarah@example.com | docket-demo |
+| Member | tom@example.com | docket-demo |
 
-Other seeded members (same password): priya, sami, iris, kofi, ana, jun `@example.com`. A second
-manager: tomas@example.com.
+Other seeded members (same password): emma, jack and lucy `@example.com`. A second manager:
+david@example.com. The demo data is small on purpose: 5 projects (one archived) and about 35
+tasks, enough to show every feature without burying the reviewer.
 
 ## Stack
 
@@ -58,7 +59,16 @@ search, `Esc` to close, `Ctrl+Enter` to comment).
 
 ## How much time did you actually spend?
 
-<fill in>
+About 3 hours, over two days.
+
+- **8 December, about 2 hours.** The build, a check of every screen from screenshots, the fixes
+  that came out of it, and the docs. Around 45 minutes of that was lost to an AI response that
+  cut off partway and had to be resumed.
+- **9 December, about 1 hour.** Deploying to Neon, Render and Vercel and checking the live site.
+  Then a second pass on the look: new colours, smaller demo data and a plainer `about.html`.
+
+That's well under the 12-hour budget because the code came from an AI agent. The step-by-step
+breakdown is in `docs/plan.md` and every prompt is in `docs/ai-prompts.md`.
 
 ## What would you do next, with another 12 hours?
 

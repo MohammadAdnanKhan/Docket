@@ -1,4 +1,4 @@
-"""Demo data: 9 people, 10 client projects (one archived), ~130 tasks with history.
+"""Demo data: 6 people, 5 client projects (one archived), about 35 tasks with history.
 
 Deterministic (fixed random seed) and relative to today, so the demo always has
 overdue work, things due this week, and eight weeks of completions.
@@ -22,59 +22,47 @@ from .security import hash_password
 DEMO_PASSWORD = "docket-demo"
 
 PEOPLE = [
-    ("Maya Okafor", "maya@example.com", "manager"),
-    ("Tomas Lindqvist", "tomas@example.com", "manager"),
-    ("Leo Brandt", "leo@example.com", "member"),
-    ("Priya Raman", "priya@example.com", "member"),
-    ("Sami Haddad", "sami@example.com", "member"),
-    ("Iris Novak", "iris@example.com", "member"),
-    ("Kofi Mensah", "kofi@example.com", "member"),
-    ("Ana Ruiz", "ana@example.com", "member"),
-    ("Jun Park", "jun@example.com", "member"),
+    ("Sarah Lee", "sarah@example.com", "manager"),
+    ("David Cole", "david@example.com", "manager"),
+    ("Tom Hart", "tom@example.com", "member"),
+    ("Emma Hill", "emma@example.com", "member"),
+    ("Jack Reed", "jack@example.com", "member"),
+    ("Lucy Ward", "lucy@example.com", "member"),
 ]
 
 # key, name, description, owner, members, archived
 PROJECTS = [
-    ("HAL", "Halden Bakery website", "Rebuild of the shop site with online pre-orders.", "Maya", ["Leo", "Priya", "Iris"], False),
-    ("ORB", "Orbit Freight portal", "Customer portal for shipment tracking and invoices.", "Tomas", ["Sami", "Kofi", "Jun", "Leo"], False),
-    ("MRW", "Marrow Clinic onboarding", "Patient intake forms and the staff handbook.", "Maya", ["Ana", "Priya"], False),
-    ("PIN", "Pinesky retainer", "Monthly support and small improvements.", "Tomas", ["Iris", "Jun"], False),
-    ("VLT", "Velt Insurance migration", "Moving policy records off the legacy CRM.", "Maya", ["Kofi", "Sami", "Ana", "Leo"], False),
-    ("QRY", "Quarry Coffee app", "Loyalty app for iOS and Android.", "Tomas", ["Jun", "Priya", "Leo"], False),
-    ("NBL", "Nobel Street rebrand", "New identity, signage and templates.", "Maya", ["Iris", "Ana"], False),
-    ("TDE", "Tide Analytics dashboard", "Internal reporting dashboard for their ops team.", "Tomas", ["Sami", "Kofi"], False),
-    ("FRN", "Fernwood School intranet", "Staff intranet with timetables and notices.", "Maya", ["Priya", "Jun"], False),
-    ("KLP", "Kelp & Co. spring campaign", "Seasonal campaign landing pages. Wrapped up.", "Tomas", ["Iris", "Ana"], True),
+    ("BAKE", "Bakery website", "New website with online orders.", "Sarah", ["Tom", "Emma"], False),
+    ("GYM", "Gym booking app", "Members book classes from their phone.", "David", ["Jack", "Tom"], False),
+    ("SHOP", "Online shop", "Product pages, cart and checkout.", "Sarah", ["Lucy", "Emma"], False),
+    ("SCHOOL", "School portal", "Timetables and notices for staff.", "David", ["Lucy", "Jack", "Tom"], False),
+    ("SALE", "Summer sale pages", "Landing pages for the summer sale. Finished.", "Sarah", ["Lucy", "Jack"], True),
 ]
 
 TITLES = [
-    "Kick-off workshop notes", "Audit the current sitemap", "Draft the content model",
-    "Set up the staging environment", "Wireframe the checkout flow", "Write migration script for customer records",
-    "Accessibility pass on forms", "Agree the analytics events", "Design the email templates",
-    "Load test the search endpoint", "Hand over brand assets", "Fix date parsing on imported records",
-    "Write the deploy runbook", "Review copy with the client", "Build the invoice PDF export",
-    "Configure SSO for staff accounts", "Image optimisation pipeline", "Map legacy fields to the new schema",
-    "Cookie consent banner", "Usability test with five customers", "Weekly status report template",
-    "Set up error monitoring", "Translate the onboarding screens", "Prepare launch checklist",
-    "Clean up duplicate contacts", "Push notification opt-in screen", "Timetable import from CSV",
-    "Sign-off meeting with stakeholders", "Write release notes", "Archive the old site",
+    "Kick-off meeting with the client", "Collect logins and access", "Sketch the main pages",
+    "Design the home page", "Write the page text", "Set up hosting", "Build the contact form",
+    "Connect online payments", "Add a cookie banner", "Check it works on phones",
+    "Make images load faster", "Import the old customer list", "Set up email notifications",
+    "Add search", "Write a short user guide", "Client review", "Fix bugs from the review",
+    "Set up backups", "Prepare the launch checklist", "Go live", "Send the final invoice",
+    "Train the client's staff",
 ]
 
 DESCRIPTIONS = [
-    "Client asked for this in the last check-in. Keep it small for the first pass.",
-    "See the shared folder for the latest brief. Questions go in the comments here.",
-    "Blocked on access last time; credentials are now in the team vault.",
-    "Needs a quick review from whoever owns the project before it goes out.",
+    "Keep it simple for the first version.",
+    "Check with the client before starting.",
+    "",
+    "",
     "",
 ]
 
 COMMENTS = [
-    "Picked this up, should have a first version by tomorrow.",
-    "Client replied, they're happy with the direction.",
-    "Waiting on the client for the final assets.",
-    "Moved the deadline after the call this morning.",
-    "Left notes in the doc, a couple of open questions.",
-    "This turned out bigger than expected. Splitting the follow-up into a new task.",
+    "Started on this today.",
+    "The client is happy with it.",
+    "Waiting for the client's photos.",
+    "Moved the date after today's call.",
+    "My part is done, needs a quick check.",
 ]
 
 STATUS_PATHS = {
@@ -94,7 +82,7 @@ def _reset(db: Session) -> None:
 
 
 def seed(db: Session) -> None:
-    rng = random.Random(7)
+    rng = random.Random(21)
     now = clock.now()
     today = clock.today()
 
@@ -107,6 +95,7 @@ def seed(db: Session) -> None:
     db.flush()
 
     events: list[TaskEvent] = []
+    done_count = 0
 
     def ev(task: Task, actor: User, at: datetime, kind: str, *, field=None, old=None, new=None, body=None) -> None:
         events.append(TaskEvent(
@@ -127,7 +116,7 @@ def seed(db: Session) -> None:
         db.add(project)
         db.flush()
 
-        titles = rng.sample(TITLES, rng.randint(12, 18))
+        titles = rng.sample(TITLES, rng.randint(6, 9))
         tasks: list[Task] = []
         for title in titles:
             kind = rng.choices(
@@ -135,18 +124,25 @@ def seed(db: Session) -> None:
             )[0]
             path = STATUS_PATHS[kind]
             if kind == "done":
-                # Finished at some point in the last eight weeks, started 4-18 days before that.
-                end = now - timedelta(days=rng.randint(0, 52), hours=rng.randint(1, 8))
+                # Finished tasks take turns across the last eight weeks, so every week of the
+                # chart has some. Each one started 4-18 days before it finished.
+                if archived:
+                    days_back = rng.randint(14, 50)  # before the project was archived
+                else:
+                    week = done_count % 8
+                    done_count += 1
+                    days_back = max(0, today.weekday() + 7 * week - rng.randint(0, 6))
+                end = now - timedelta(days=days_back, minutes=rng.randint(20, 300))
                 created = end - timedelta(days=rng.randint(4, 18))
                 due = (end + timedelta(days=rng.randint(-3, 6))).date()
             else:
                 end = now - timedelta(hours=rng.randint(2, 200))
                 created = now - timedelta(days=rng.randint(12, 50), hours=rng.randint(0, 9))
-                # About one open task in six runs late; the rest are due over the next month.
+                # About one open task in seven runs late; the rest are due over the next month.
                 roll = rng.random()
                 if roll < 0.15:
                     due = None
-                elif roll < 0.32:
+                elif roll < 0.29:
                     due = today - timedelta(days=rng.randint(1, 14))
                 else:
                     due = today + timedelta(days=rng.randint(0, 30))
@@ -185,7 +181,7 @@ def seed(db: Session) -> None:
                     task.completed_at = at
                 task.updated_at = at
 
-            if rng.random() < 0.35:
+            if rng.random() < 0.25:
                 at = min(now, task.updated_at + timedelta(hours=rng.randint(1, 30)))
                 author = rng.choice(assignees or [actor])
                 ev(task, author, at, "comment", body=rng.choice(COMMENTS))
@@ -203,22 +199,46 @@ def seed(db: Session) -> None:
 
     db.flush()
 
-    # Make sure the member demo account (Leo) has something overdue to dismiss.
-    leo = users["Leo"]
-    hal = db.scalar(select(Project).where(Project.key == "HAL"))
+    # Make sure the member demo account (Tom) has something overdue to dismiss.
+    tom = users["Tom"]
+    bake = db.scalar(select(Project).where(Project.key == "BAKE"))
     late = Task(
-        project=hal, number=hal.next_task_number, title="Send the pre-order terms to the client",
-        description="They need these before the soft launch.", priority=2, status="in_progress",
-        due_date=today - timedelta(days=3), created_by_id=users["Maya"].id,
+        project=bake, number=bake.next_task_number, title="Send the price list to the client",
+        description="They need it before launch.", priority=2, status="in_progress",
+        due_date=today - timedelta(days=3), created_by_id=users["Sarah"].id,
         created_at=now - timedelta(days=9), updated_at=now - timedelta(days=4),
     )
-    hal.next_task_number += 1
-    late.assignees = [leo]
+    bake.next_task_number += 1
+    late.assignees = [tom]
     db.add(late)
     db.flush()
-    ev(late, users["Maya"], late.created_at, "created", new=late.title)
-    ev(late, users["Maya"], late.created_at + timedelta(minutes=1), "assigned", new=leo.name)
-    ev(late, leo, now - timedelta(days=4), "changed", field="status", old="Backlog", new="In Progress")
+    ev(late, users["Sarah"], late.created_at, "created", new=late.title)
+    ev(late, users["Sarah"], late.created_at + timedelta(minutes=1), "assigned", new=tom.name)
+    ev(late, tom, now - timedelta(days=4), "changed", field="status", old="Backlog", new="In Progress")
+
+    # And one task that is ready for review but can't be marked done, because the task it
+    # waits on is unfinished. SUBMISSION.md suggests trying this first.
+    shop = db.scalar(select(Project).where(Project.key == "SHOP"))
+    waiting_on = db.scalar(
+        select(Task).where(Task.project_id == shop.id, Task.status != "done").order_by(Task.number)
+    )
+    lucy = users["Lucy"]
+    held = Task(
+        project=shop, number=shop.next_task_number, title="Test the checkout from start to finish",
+        description="", priority=2, status="in_review", due_date=today + timedelta(days=5),
+        created_by_id=users["Sarah"].id, created_at=now - timedelta(days=10), updated_at=now - timedelta(days=1),
+    )
+    shop.next_task_number += 1
+    held.assignees = [lucy]
+    held.blockers = [waiting_on]
+    db.add(held)
+    db.flush()
+    ev(held, users["Sarah"], held.created_at, "created", new=held.title)
+    ev(held, users["Sarah"], held.created_at + timedelta(minutes=1), "assigned", new=lucy.name)
+    ev(held, users["Sarah"], held.created_at + timedelta(minutes=3), "blocker_added",
+       new=f"SHOP-{waiting_on.number} {waiting_on.title}")
+    ev(held, lucy, now - timedelta(days=6), "changed", field="status", old="Backlog", new="In Progress")
+    ev(held, lucy, now - timedelta(days=1), "changed", field="status", old="In Progress", new="In Review")
 
     db.add_all(events)
     db.commit()
@@ -234,4 +254,4 @@ if __name__ == "__main__":
         _reset(session)
     with SessionLocal() as session:
         seed(session)
-        print(f"Seeded. Sign in as maya@example.com (manager) or leo@example.com (member), password '{DEMO_PASSWORD}'.")
+        print(f"Seeded. Sign in as sarah@example.com (manager) or tom@example.com (member), password '{DEMO_PASSWORD}'.")

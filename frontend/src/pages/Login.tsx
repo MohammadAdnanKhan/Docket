@@ -5,8 +5,8 @@ import { ErrorNote } from "../components/bits";
 // Demo accounts are shown on purpose: this build is a review demo, and the same
 // credentials are listed in SUBMISSION.md.
 const DEMO = [
-  { label: "Manager", email: "maya@example.com" },
-  { label: "Member", email: "leo@example.com" },
+  { label: "Manager", email: "sarah@example.com" },
+  { label: "Member", email: "tom@example.com" },
 ];
 const DEMO_PASSWORD = "docket-demo";
 

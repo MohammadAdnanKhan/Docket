@@ -60,7 +60,7 @@ class Project(Base):
     description: Mapped[str] = mapped_column(Text, default="")
     owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     archived_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
-    # Counter behind task keys like "ORB-14". Bumped under a row lock when a task is created.
+    # Counter behind task keys like "SHOP-14". Bumped under a row lock when a task is created.
     next_task_number: Mapped[int] = mapped_column(Integer, default=1)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=clock.now)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=clock.now, onupdate=clock.now)

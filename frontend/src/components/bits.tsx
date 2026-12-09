@@ -25,7 +25,7 @@ export function PriorityBars({ value, showLabel = false }: { value: number; show
   );
 }
 
-const AVATAR_TINTS = ["#DCCFF2", "#F4DDA6", "#C3E0D8", "#DCE8C8", "#EFCADB", "#CFD8F0"];
+const AVATAR_TINTS = ["#D3E3D9", "#F4E6AE", "#D3DFF0", "#E1E4DD", "#F1D7D2", "#DCE6C6"];
 
 export function Avatar({ user, size = 26 }: { user: User; size?: number }) {
   const tint = AVATAR_TINTS[user.id % AVATAR_TINTS.length];

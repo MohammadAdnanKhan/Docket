@@ -89,7 +89,7 @@ def filtered_tasks(viewer: User, f: TaskFilters) -> Select:
             func.lower(Task.description).contains(term, autoescape=True),
         )
         key = _KEY_SEARCH.match(f.q.strip())
-        if key:  # "ORB-12" jumps straight to that task
+        if key:  # "SHOP-12" jumps straight to that task
             text_match = or_(
                 text_match, and_(Project.key == key.group(1).upper(), Task.number == int(key.group(2)))
             )

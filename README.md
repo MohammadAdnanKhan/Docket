@@ -43,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Sign in as `maya@example.com` (manager) or `leo@example.com` (member). The password for both is
+Sign in as `sarah@example.com` (manager) or `tom@example.com` (member). The password for both is
 `docket-demo`.
 
 ## Tests

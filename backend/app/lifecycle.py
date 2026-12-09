@@ -80,7 +80,7 @@ def check_move(
 ) -> Outcome:
     """Validate a move and return the resulting state, or raise with the reason.
 
-    `unfinished_blockers` holds display keys (e.g. "ORB-3") of tasks blocking this one
+    `unfinished_blockers` holds display keys (e.g. "SHOP-3") of tasks blocking this one
     that are not Done yet.
     """
     if target not in STATUSES:

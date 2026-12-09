@@ -24,7 +24,7 @@ Defined in `backend/app/models.py`. There are seven tables. Types below are as t
 | description | text | |
 | owner_id | integer FK → users | |
 | archived_at | timestamptz null | null = active. A timestamp rather than a boolean, because "when" is free and useful. |
-| next_task_number | integer | counter behind keys like `ORB-14` |
+| next_task_number | integer | counter behind keys like `SHOP-14` |
 | created_at, updated_at | timestamptz | |
 
 ### `project_members` (many-to-many users ↔ projects)

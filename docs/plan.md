@@ -1,13 +1,12 @@
 # Plan
 
-> **Fill in before submitting.** Sections 1 and 2 record the build order and the reasoning behind it.
-> The time figures in section 3 are yours to record. They describe your sessions, and nobody else
-> can write them honestly.
-
 ## 1. How the work was split
 
-The work was split by risk, not by layer. Each step had to leave something runnable and tested
-before the next began.
+Two sittings: the build on 8 December, then the deploy and a second pass on the look on
+9 December.
+
+Within the build, the work was split by risk, not by layer. Each step had to leave something
+runnable and tested before the next began.
 
 1. **Rules with no UI.** The data model, the lifecycle as pure functions, visibility, and every
    task mutation with its timeline entry. This is where the brief's exact rules live (illegal moves,
@@ -36,15 +35,25 @@ before the next began.
 
 ## 3. Estimate vs actual
 
-| Step | Estimated | Actual | Notes |
+I didn't write per-step estimates down before starting. The budget column below is the brief's
+12 hours split by step, done afterwards so there's something to compare against. The actual
+times come from the timestamps in the session log, not from memory.
+
+| Step | Budget | Actual | Notes |
 |---|---|---|---|
-| Rules + services + tests | | | |
-| Queries, dashboard, alerts | | | |
-| Seed data | | | |
-| Frontend | | | |
-| Visual review and fixes | | | |
-| Docs | | | |
-| Deploy | | | |
+| Rules + services + tests | 3 h | ~15 min | Backend first, tested over HTTP before any screen existed. |
+| Queries, dashboard, alerts | 1.5 h | in the row above | Written in the same pass as the rules. |
+| Seed data | 30 min | ~10 min | The first version made 30 of 76 open tasks overdue, so it was rewritten once. |
+| Frontend | 4 h | ~10 min | All screens in one pass. |
+| Visual review and fixes | 1 h | ~15 min | Screenshots as both roles and at phone width, plus the test run on Postgres. |
+| Docs | 1 h | ~15 min | Includes the first `about.html`. |
+| Deploy | 1 h | ~40 min | Neon, then Render, then Vercel, checking each one before the next. |
+| Second pass on the look | not planned | ~20 min | New colours, smaller demo data and a plainer `about.html`, after the first version felt generic and crowded. |
+| Lost time | | ~45 min | An AI response cut off partway through and had to be resumed. |
+
+That's about 3 hours in total. The gap is this big because the code came from an AI agent (see
+`ai-prompts.md`). Writing it took minutes; the time went into reviewing what came back, fixing it,
+and deploying.
 
 ## 4. What was cut
 

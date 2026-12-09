@@ -44,7 +44,7 @@ _KEY_RE = re.compile(r"^[A-Z][A-Z0-9]{1,9}$")
 def _check_key(v: str) -> str:
     v = v.strip().upper()
     if not _KEY_RE.match(v):
-        raise ValueError("Use 2–10 letters or digits, starting with a letter (for example ORB).")
+        raise ValueError("Use 2–10 letters or digits, starting with a letter (for example SHOP).")
     return v
 
 

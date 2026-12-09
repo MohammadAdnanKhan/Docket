@@ -47,7 +47,7 @@ export function ProjectDialog({ project, onClose }: { project?: ProjectDetail; o
               required
               value={form.key}
               maxLength={10}
-              placeholder="ORB"
+              placeholder="SHOP"
               onChange={(e) => setForm({ ...form, key: e.target.value.toUpperCase() })}
             />
           </label>
@@ -56,7 +56,7 @@ export function ProjectDialog({ project, onClose }: { project?: ProjectDetail; o
             <input required maxLength={120} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </label>
         </div>
-        <p className="field__hint">The key prefixes every task in the project, like {form.key || "ORB"}-12.</p>
+        <p className="field__hint">The key prefixes every task in the project, like {form.key || "SHOP"}-12.</p>
         <label className="field">
           <span>Description</span>
           <textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
