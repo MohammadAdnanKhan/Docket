@@ -1,0 +1,21 @@
+# Render blueprint for the API. The frontend deploys separately (Vercel, root: frontend/).
+services:
+  - type: web
+    name: docket-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL # Neon direct (unpooled) connection string, set in the dashboard
+        sync: false
+      - key: CORS_ORIGINS # the Vercel URL, e.g. https://docket.vercel.app
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_IF_EMPTY
+        value: "1"

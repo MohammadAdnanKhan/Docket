@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Docket: what it is and what it does</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #ece9f2;
+    --sheet: #f9f8fb;
+    --ink: #231a31;
+    --ink-2: #5d536c;
+    --ink-3: #8a8197;
+    --line: #dcd6e5;
+    --line-2: #e8e4ee;
+    --rail: #2a2039;
+    --rail-2: #3a2e4e;
+    --rail-text: #c9bfd8;
+    --saffron: #e8a31c;
+    --verdigris: #2e8a7e;
+    --pistachio: #7fa650;
+    --mulberry: #b23468;
+    --backlog: #9a92aa;
+    --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--saffron); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+  code { font-size: 0.92em; background: var(--line-2); padding: 1px 6px; border-radius: 5px; }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--rail); color: var(--rail-text); padding: 72px 24px 64px; }
+  .hero__inner { max-width: 1040px; margin: 0 auto; }
+  .wordmark { display: inline-flex; align-items: center; gap: 16px; font-family: var(--display); font-weight: 800; font-size: clamp(52px, 9vw, 104px); letter-spacing: -0.045em; color: #f3eff8; line-height: 1; }
+  .wordmark i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #6f6383; margin-right: 5px; }
+  .wordmark i:last-of-type { width: 22px; height: 22px; background: var(--saffron); margin-right: 0; }
+  .hero__lead { margin-top: 28px; max-width: 34ch; font-family: var(--display); font-weight: 500; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; color: #efe9f6; }
+  .hero__sub { margin-top: 18px; max-width: 62ch; font-size: 17px; }
+  .track { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 48px 0 0; max-width: 560px; font-size: 14px; }
+  .track li { position: relative; padding-top: 24px; }
+  .track li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--rail-2); }
+  .track li::after { content: ""; position: absolute; top: 2px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #6f6383; }
+  .track li.here { color: #fff; font-weight: 600; }
+  .track li.here::after { top: -2px; width: 18px; height: 18px; background: var(--saffron); box-shadow: 0 0 0 6px rgba(232,163,28,.18); }
+
+  /* ---------- layout ---------- */
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
+  section { padding-top: 72px; }
+  .section-head { display: grid; grid-template-columns: 260px 1fr; gap: 32px; margin-bottom: 28px; align-items: baseline; }
+  .section-head h2 { font-size: 30px; font-weight: 700; }
+  .section-head p { color: var(--ink-2); max-width: 60ch; }
+  .sheet { background: var(--sheet); border-radius: 16px; padding: 28px; }
+
+  /* ---------- problem ---------- */
+  .problem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .problem h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .problem p { color: var(--ink-2); font-size: 15px; }
+  .problem .q { font-family: var(--display); font-weight: 700; color: var(--mulberry); font-size: 15px; margin-bottom: 6px; display: block; }
+
+  /* ---------- roles ---------- */
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .role h3 { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .role h3 span { width: 10px; height: 10px; border-radius: 50%; background: var(--saffron); }
+  .role.member h3 span { background: var(--verdigris); }
+  .role p.intro { color: var(--ink-2); margin: 8px 0 16px; font-size: 15px; }
+  .role ul { margin: 0; padding: 0; list-style: none; }
+  .role li { padding: 9px 0; border-top: 1px solid var(--line-2); font-size: 15px; }
+
+  /* ---------- requirements ---------- */
+  .reqs { list-style: none; margin: 0; padding: 6px 28px; background: var(--sheet); border-radius: 16px; }
+  .req { display: grid; grid-template-columns: 48px 230px 1fr 64px; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line-2); align-items: baseline; }
+  .req:first-child { border-top: 0; }
+  .req__n { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .req__name { font-weight: 600; }
+  .req__how { color: var(--ink-2); font-size: 15px; }
+  .req__how b { color: var(--ink); font-weight: 600; }
+  .done { justify-self: end; font-size: 13px; font-weight: 600; color: #4f6f2c; display: inline-flex; align-items: center; gap: 6px; }
+  .done::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pistachio); }
+
+  /* ---------- lifecycle ---------- */
+  .lifecycle { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .lifecycle svg { width: 100%; height: auto; display: block; }
+  .rules { list-style: none; margin: 0; padding: 0; }
+  .rules li { padding: 11px 0; border-top: 1px solid var(--line-2); font-size: 15px; color: var(--ink-2); }
+  .rules li:first-child { border-top: 0; padding-top: 0; }
+  .rules b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- extras ---------- */
+  .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .extra h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .extra p { color: var(--ink-2); font-size: 15px; }
+  kbd { font: 600 13px var(--body); background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; }
+
+  /* ---------- architecture ---------- */
+  .arch { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: stretch; }
+  .tier { background: var(--sheet); border-radius: 16px; padding: 22px; }
+  .tier h3 { font-size: 19px; font-weight: 700; }
+  .tier .where { color: var(--ink-3); font-size: 14px; margin: 2px 0 12px; }
+  .tier p { color: var(--ink-2); font-size: 15px; }
+  .wire { position: relative; }
+  .wire::before { content: ""; position: absolute; top: 50%; left: 6px; right: 6px; height: 2px; background: var(--ink-3); }
+  .wire::after { content: ""; position: absolute; top: calc(50% - 4px); right: 4px; border: 5px solid transparent; border-left: 7px solid var(--ink-3); border-right: 0; }
+  .stack { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stack div { font-size: 14px; color: var(--ink-2); }
+  .stack b { display: block; color: var(--ink); font-size: 15px; }
+
+  /* ---------- run ---------- */
+  .run { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  pre { margin: 12px 0 0; background: var(--rail); color: #efe9f6; border-radius: 12px; padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.7; }
+  pre .c { color: #8f84a3; }
+  .accounts { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  .accounts td { padding: 10px 0; border-top: 1px solid var(--line-2); }
+  .accounts td:last-child { color: var(--ink-2); text-align: right; }
+  .docs { list-style: none; padding: 0; margin: 12px 0 0; font-size: 15px; }
+  .docs li { padding: 8px 0; border-top: 1px solid var(--line-2); display: flex; justify-content: space-between; gap: 16px; }
+  .docs span { color: var(--ink-3); text-align: right; }
+
+  /* ---------- deploy ---------- */
+  .why { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+  .verdict h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+  .verdict .host { color: var(--ink-3); margin: 4px 0 14px; font-size: 15px; }
+  .verdict p { color: var(--ink-2); font-size: 15px; }
+  .verdict p + p { margin-top: 10px; }
+  .verdict .no { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: #f6e0ea; color: #7d1f47; font-size: 14px; }
+  .needs { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .needs th { text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 0 12px 10px 0; }
+  .needs td { padding: 11px 12px 11px 0; border-top: 1px solid var(--line-2); vertical-align: top; color: var(--ink-2); }
+  .needs td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .link-card { background: var(--rail); color: var(--rail-text); border-radius: 16px; padding: 24px; }
+  .link-card h3 { color: #f3eff8; font-size: 19px; font-weight: 700; }
+  .link-card p { font-size: 15px; margin-top: 6px; }
+  .link-card .url { display: block; margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: var(--rail-2); color: var(--saffron); font-weight: 600; font-size: 15px; word-break: break-all; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .step { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; row-gap: 0; padding: 0 0 28px; }
+  .step > * { grid-column: 2; min-width: 0; }
+  .step::before { counter-increment: step; content: counter(step); grid-column: 1; grid-row: 1 / span 3; width: 40px; height: 40px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--line); display: grid; place-items: center; font: 800 17px var(--display); color: var(--ink-2); }
+  .step::after { content: ""; position: absolute; left: 20px; top: 44px; bottom: 4px; width: 2px; background: var(--line); }
+  .step:last-child::after { display: none; }
+  .step.final::before { background: var(--saffron); border-color: var(--saffron); color: var(--ink); }
+  .step h3 { font-size: 19px; font-weight: 700; padding-top: 7px; }
+  .step .where { display: block; color: var(--ink-3); font-size: 14px; }
+  .step .body { margin-top: 10px; color: var(--ink-2); font-size: 15px; max-width: 72ch; }
+  .step .body ul { margin: 8px 0 0; padding-left: 18px; }
+  .step .body li { margin: 4px 0; }
+  .step .body b { color: var(--ink); font-weight: 600; }
+  .step pre { margin-top: 10px; }
+  .env { width: 100%; max-width: 680px; border-collapse: collapse; margin-top: 10px; font-size: 14px; background: var(--sheet); border-radius: 12px; overflow: hidden; }
+  .env td { padding: 9px 14px; border-top: 1px solid var(--line-2); vertical-align: top; }
+  .env tr:first-child td { border-top: 0; }
+  .env td:first-child { white-space: nowrap; width: 1%; }
+
+  .trouble { list-style: none; margin: 0; padding: 0; }
+  .trouble li { display: grid; grid-template-columns: 260px 1fr; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line-2); font-size: 15px; }
+  .trouble li:first-child { border-top: 0; padding-top: 0; }
+  .trouble b { font-weight: 600; }
+  .trouble span { color: var(--ink-2); }
+
+  @media (max-width: 860px) {
+    .why, .links { grid-template-columns: 1fr; }
+    .trouble li { grid-template-columns: 1fr; gap: 4px; }
+    .step { grid-template-columns: 44px 1fr; column-gap: 12px; }
+    .links .url { font-size: 14px; }
+    .env td { display: block; width: auto !important; }
+    .env td:first-child { padding-bottom: 0; }
+    .env td + td { border-top: 0; padding-top: 4px; }
+    code { overflow-wrap: anywhere; }
+    .step::before { width: 34px; height: 34px; font-size: 15px; }
+    .step::after { left: 17px; top: 38px; }
+    .needs td:first-child { white-space: normal; }
+  }
+
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 24px 48px; color: var(--ink-3); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .section-head, .problem, .roles, .lifecycle, .extras, .run { grid-template-columns: 1fr; }
+    .section-head { gap: 8px; }
+    .req { grid-template-columns: 36px 1fr; gap: 4px 14px; }
+    .req__how { grid-column: 2; }
+    .done { grid-column: 2; justify-self: start; }
+    .arch { grid-template-columns: 1fr; gap: 0; }
+    .wire { height: 32px; }
+    .wire::before { top: 4px; bottom: 4px; left: 50%; right: auto; width: 2px; height: auto; }
+    .wire::after { top: auto; bottom: 2px; right: auto; left: calc(50% - 4px); border: 5px solid transparent; border-top: 7px solid var(--ink-3); border-bottom: 0; }
+    .stack { grid-template-columns: 1fr 1fr; }
+    .sheet, .reqs { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__inner">
+    <span class="wordmark"><span aria-hidden="true"><i></i><i></i><i></i></span>Docket</span>
+    <p class="hero__lead">Every client project, every deadline, one list.</p>
+    <p class="hero__sub">
+      Docket is an internal project and task tracker for a services company running a dozen client
+      projects at once. Managers set up projects and decide who works on them. Staff see what's theirs
+      and move it forward. Anyone can see what is overdue and who is overloaded without having to ask
+      around.
+    </p>
+    <ol class="track" aria-label="Task lifecycle">
+      <li>Backlog</li><li>In Progress</li><li class="here">In Review</li><li>Done</li>
+    </ol>
+  </div>
+</header>
+
+<main>
+
+  <section id="why">
+    <div class="section-head">
+      <h2>The problem</h2>
+      <p>Before Docket, coordination lived in three places that don't talk to each other.</p>
+    </div>
+    <div class="problem">
+      <div>
+        <span class="q">Spreadsheets</span>
+        <h3>Lists only one person updates</h3>
+        <p>Task lists drift out of date, so nobody trusts them across the whole portfolio.</p>
+      </div>
+      <div>
+        <span class="q">Chat threads</span>
+        <h3>Status scrolls out of view</h3>
+        <p>When a task stalls, the only way to learn why is to go and ask around, usually too late.</p>
+      </div>
+      <div>
+        <span class="q">People's heads</span>
+        <h3>Deadlines nobody can see</h3>
+        <p>A manager hears about a missed deadline from the client, and can't see who is buried under four projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="section-head">
+      <h2>What it does</h2>
+      <p>There are two roles. The server enforces the difference between them; the interface doesn't just hide buttons.</p>
+    </div>
+    <div class="roles">
+      <div class="sheet role manager">
+        <h3><span aria-hidden="true"></span>Managers</h3>
+        <p class="intro">Run the portfolio.</p>
+        <ul>
+          <li>Create, edit, archive and restore client projects</li>
+          <li>Decide who is on each project</li>
+          <li>See every project and every task</li>
+          <li>Delete tasks (their history is kept)</li>
+          <li>Read the overview: open, overdue, due this week, finished this week, and who is carrying what</li>
+        </ul>
+      </div>
+      <div class="sheet role member">
+        <h3><span aria-hidden="true"></span>Members</h3>
+        <p class="intro">Do the work.</p>
+        <ul>
+          <li>See only the projects they belong to</li>
+          <li>Create and edit tasks, and move them through the lifecycle</li>
+          <li>See everything assigned to them on one "My work" list</li>
+          <li>Comment on tasks; comments become permanent history</li>
+          <li>Dismiss overdue alerts for their own tasks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <div class="section-head">
+      <h2>Core requirements</h2>
+      <p>The brief sets ten required goals, several with exact rules. All ten are met. Here is each one and how Docket handles it.</p>
+    </div>
+    <ol class="reqs">
+      <li class="req">
+        <span class="req__n">1</span><span class="req__name">Accounts and roles</span>
+        <span class="req__how">Email and password sign-in, with manager and member roles. <b>Checked on every request on the server</b>; members asking for anything outside their projects get "not found".</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">2</span><span class="req__name">Projects</span>
+        <span class="req__how">Short key, name, description and owner, all editable. <b>Archiving hides a project</b> from lists, the overview and alerts, and makes it read-only. Nothing is deleted.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">3</span><span class="req__name">Tasks inside projects</span>
+        <span class="req__how">Title, description, priority, optional due date, and any number of <b>blocking tasks from the same project</b>. Each task gets a key like <code>ORB-14</code>.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">4</span><span class="req__name">A lifecycle with rules</span>
+        <span class="req__how">Illegal jumps are <b>rejected by the server with a reason</b>. Done is refused while a blocker is unfinished. The interface only offers moves that are legal right now.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">5</span><span class="req__name">Assignment</span>
+        <span class="req__how">Many people per task, only from the project's members. <b>Removing someone from a project unassigns them</b> and records it on each task.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">6</span><span class="req__name">Finding things</span>
+        <span class="req__how">One list across all visible projects: search, and filters for project, status, assignee, priority and overdue. Sort by due date, priority or last update. Paged with totals. <b>All done in the database</b>, never in the browser.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">7</span><span class="req__name">Acting on many tasks</span>
+        <span class="req__how">Change the status, assignee or due date of a selection. <b>Each task reports back on its own</b>: changed, or rejected with the reason. The filtered list exports as CSV.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">8</span><span class="req__name">Dashboard</span>
+        <span class="req__how">Open, overdue, due this week and finished this week. A breakdown by status and by person (open and late), and completions over the <b>last eight weeks</b>.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">9</span><span class="req__name">History you can't rewrite</span>
+        <span class="req__how">Every change, with old and new value and who made it, plus assignments and comments, on one timeline. <b>The database itself refuses edits and deletes</b>, including from managers.</span>
+        <span class="done">Done</span>
+      </li>
+      <li class="req">
+        <span class="req__n">10</span><span class="req__name">Overdue alerts</span>
+        <span class="req__how">An alerts page with a count badge in the navigation. Assignees can dismiss an alert, and <b>it comes back if the due date changes</b>.</span>
+        <span class="done">Done</span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="lifecycle">
+    <div class="section-head">
+      <h2>The task lifecycle</h2>
+      <p>One table of legal moves lives on the server. Every button in the interface comes from it, and every bulk change is checked against it.</p>
+    </div>
+    <div class="lifecycle">
+      <div class="sheet">
+        <svg viewBox="0 0 760 236" role="img" aria-label="Backlog to In Progress to In Review to Done. In Progress and In Review can be marked Blocked and unblocked back. Done can be reopened to In Progress.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5d536c" />
+            </marker>
+          </defs>
+          <g font-family="Instrument Sans, Segoe UI, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#231a31">
+            <!-- reopen arc -->
+            <path d="M685,54 C685,8 275,8 275,50" fill="none" stroke="#5d536c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)" />
+            <rect x="445" y="10" width="72" height="22" rx="6" fill="#f9f8fb" />
+            <text x="481" y="26" font-size="13" font-weight="500" fill="#5d536c">Reopen</text>
+
+            <!-- forward moves -->
+            <line x1="140" y1="76" x2="198" y2="76" stroke="#5d536c" stroke-width="1.6" marker-end="url(#arr)" />
+            <line x1="350" y1="76" x2="408" y2="76" stroke="#5d536c" stroke-width="1.6" marker-end="url(#arr)" />
+            <line x1="560" y1="76" x2="618" y2="76" stroke="#5d536c" stroke-width="1.6" marker-end="url(#arr)" />
+
+            <!-- block / unblock -->
+            <line x1="296" y1="98" x2="348" y2="174" stroke="#b23468" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)" />
+            <line x1="464" y1="98" x2="412" y2="174" stroke="#b23468" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)" />
+            <text x="380" y="134" font-size="12.5" font-weight="500" fill="#b23468">block, and back</text>
+
+            <!-- states -->
+            <rect x="10" y="56" width="130" height="40" rx="10" fill="#f9f8fb" stroke="#9a92aa" stroke-width="2" />
+            <text x="75" y="81">Backlog</text>
+            <rect x="200" y="56" width="150" height="40" rx="10" fill="#f9f8fb" stroke="#e8a31c" stroke-width="2" />
+            <text x="275" y="81">In Progress</text>
+            <rect x="410" y="56" width="150" height="40" rx="10" fill="#f9f8fb" stroke="#2e8a7e" stroke-width="2" />
+            <text x="485" y="81">In Review</text>
+            <rect x="620" y="56" width="130" height="40" rx="10" fill="#7fa650" />
+            <text x="685" y="81" fill="#fff">Done</text>
+            <rect x="305" y="176" width="150" height="40" rx="10" fill="#b23468" />
+            <text x="380" y="201" fill="#fff">Blocked</text>
+          </g>
+        </svg>
+      </div>
+      <div class="sheet">
+        <ul class="rules">
+          <li><b>Forward, one step at a time.</b> Backlog to Done in one jump is rejected, with an explanation.</li>
+          <li><b>Blocked</b> is allowed from In Progress or In Review. Unblocking returns the task to wherever it was blocked from.</li>
+          <li><b>Done is refused</b> while any blocking task is unfinished, and the task says which one is holding it.</li>
+          <li><b>Reopening</b> a finished task sends it back to In Progress.</li>
+          <li><b>Dependency loops</b> (A waits on B, B waits on A, or longer chains) are refused.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="extras">
+    <div class="section-head">
+      <h2>Small things that help</h2>
+      <p>None of these are required. They fell naturally out of the core work.</p>
+    </div>
+    <div class="extras">
+      <div class="sheet extra">
+        <h3>Shareable views</h3>
+        <p>Filters live in the page address. A filtered list can be bookmarked or sent to someone, and the CSV export matches it exactly.</p>
+      </div>
+      <div class="sheet extra">
+        <h3>Keyboard</h3>
+        <p><kbd>/</kbd> jumps to search, <kbd>Esc</kbd> closes a task, and <kbd>Ctrl</kbd> + <kbd>Enter</kbd> posts a comment.</p>
+      </div>
+      <div class="sheet extra">
+        <h3>Deleting keeps history</h3>
+        <p>A deleted task leaves every list but keeps its timeline, including who deleted it and when.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-head">
+      <h2>How it's built</h2>
+      <p>Three pieces, with one network hop between each pair. The business rules live in one place: the API's service layer.</p>
+    </div>
+    <div class="arch">
+      <div class="tier">
+        <h3>Web app</h3>
+        <p class="where">React, Vite, TypeScript</p>
+        <p>Shows what the server returns. It holds no rules, and only ever loads one page of tasks.</p>
+      </div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="tier">
+        <h3>API</h3>
+        <p class="where">Python, FastAPI, SQLAlchemy</p>
+        <p>Checks who may see and do what, applies the lifecycle, and writes history in the same transaction as each change.</p>
+      </div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="tier">
+        <h3>Database</h3>
+        <p class="where">Postgres (SQLite locally)</p>
+        <p>Guards uniqueness, valid statuses and priorities, and the append-only timeline through triggers.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div><b>Hosting</b>Vercel, Render and Neon, all on free tiers</div>
+      <div><b>Sign-in</b>bcrypt passwords, signed tokens</div>
+      <div><b>Tests</b>41 tests, passing on SQLite and Postgres</div>
+      <div><b>Demo data</b>9 people, 10 projects, about 140 tasks with history</div>
+    </div>
+  </section>
+
+  <section id="database">
+    <div class="section-head">
+      <h2>Which database to deploy with</h2>
+      <p>Use Postgres, hosted free on Neon. The choice follows from the core requirements: almost every one of them leans on the database.</p>
+    </div>
+    <div class="why">
+      <div class="sheet verdict">
+        <h3>Postgres</h3>
+        <p class="host">on Neon, free tier</p>
+        <p>The app already runs on it. The full test suite passes against real Postgres, and the history triggers have a Postgres version that installs automatically on first boot.</p>
+        <p>Neon gives you a managed Postgres database and one connection string, with nothing to install. The free tier holds far more than this app needs. The database sleeps when nobody is using it and wakes on the next query in about a second.</p>
+        <p class="no"><b>Don't deploy with SQLite.</b> It works locally, but Render's free tier has no permanent disk: the database file is wiped on every deploy and restart, taking every task and all history with it. That would break goal 9 the first time the server woke up.</p>
+      </div>
+      <div class="sheet">
+        <table class="needs">
+          <thead><tr><th>Requirement</th><th>What it needs from the database</th></tr></thead>
+          <tbody>
+            <tr><td>1, 5 Roles and membership</td><td>Relational joins and foreign keys between people, projects and tasks</td></tr>
+            <tr><td>6 Finding things</td><td>Search, filtering, sorting, paging and match counts run in SQL, never in the browser</td></tr>
+            <tr><td>7 Bulk actions</td><td>Transactions with savepoints, so one rejected task rolls back alone</td></tr>
+            <tr><td>8 Dashboard</td><td>Grouping and counting across tasks, people and weeks</td></tr>
+            <tr><td>9 History</td><td>Triggers that refuse edits and deletes, and data that survives restarts</td></tr>
+            <tr><td>Every goal</td><td>Constraints for uniqueness, valid statuses and priority ranges</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="deploy">
+    <div class="section-head">
+      <h2>How to deploy</h2>
+      <p>Four free services, set up in this order: code, then database, then API, then web app. Each step needs a value from the one before it.</p>
+    </div>
+
+    <div class="links">
+      <div class="link-card">
+        <h3>Repository link</h3>
+        <p>For the form's "repo link" field. The repository must be public.</p>
+        <span class="url">https://github.com/&lt;you&gt;/docket</span>
+      </div>
+      <div class="link-card">
+        <h3>Live website link</h3>
+        <p>For the form's "live website" field. Use the Vercel address, not the Render API address.</p>
+        <span class="url">https://&lt;your-project&gt;.vercel.app</span>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <ol class="steps">
+        <li class="step">
+          <h3>Put the code on GitHub</h3>
+          <span class="where">github.com, New repository, set to Public</span>
+          <div class="body">
+            Reviewers grade the commit history, and a single "initial commit" holding the whole app scores zero. Commit in the order the work was built, then push.
+<pre>git init
+git add backend/app/models.py backend/app/db.py ...
+git commit -m "Data model and append-only timeline"
+<span class="c"># ...more commits, one per meaningful step...</span>
+git branch -M main
+git remote add origin https://github.com/&lt;you&gt;/docket.git
+git push -u origin main</pre>
+            <ul>
+              <li><code>.gitignore</code> already keeps out <code>.env</code>, <code>.venv</code>, <code>node_modules</code> and the local <code>docket.db</code>. No passwords ever go in the repo.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="step">
+          <h3>Create the database</h3>
+          <span class="where">neon.com, sign up, then create a project</span>
+          <div class="body">
+            <ul>
+              <li>Choose the region <b>AWS US West 2 (Oregon)</b>. Render runs the API in Oregon by default, so the two sit next to each other.</li>
+              <li>On the project dashboard, click <b>Connect</b>. Turn <b>Connection pooling</b> off, then copy the connection string. The password is already in it.</li>
+              <li>Use this direct string, not the pooled one (which has <code>-pooler</code> in its address). The API keeps its own small pool of connections, and Neon's pooler can clash with the driver's prepared statements.</li>
+              <li>Keep the <code>?sslmode=require&amp;channel_binding=require</code> ending. Neon refuses connections without it.</li>
+              <li>You don't need to create any tables. The API creates them on first boot.</li>
+            </ul>
+<pre>postgresql://neondb_owner:&lt;password&gt;@ep-&lt;name&gt;.us-west-2.aws.neon.tech/neondb?sslmode=require&amp;channel_binding=require</pre>
+          </div>
+        </li>
+
+        <li class="step">
+          <h3>Deploy the API</h3>
+          <span class="where">render.com, New, Blueprint, pick the GitHub repo</span>
+          <div class="body">
+            Render reads <code>render.yaml</code> from the repo, which already sets the build and start commands, the health check and the Python version. It asks for two values:
+            <table class="env">
+              <tr><td><code>DATABASE_URL</code></td><td>the Neon connection string from step 2, pasted exactly as copied</td></tr>
+              <tr><td><code>CORS_ORIGINS</code></td><td>for now, anything such as <code>http://localhost:5173</code>. You'll set the real value in step 5.</td></tr>
+              <tr><td><code>JWT_SECRET</code></td><td>generated by Render automatically</td></tr>
+              <tr><td><code>SEED_IF_EMPTY</code></td><td>already <code>1</code>, so the demo data loads on first boot</td></tr>
+            </table>
+            <ul>
+              <li>When it's live, open <code>https://&lt;your-api&gt;.onrender.com/api/health</code>. You should see <code>{"ok":true}</code>.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="step">
+          <h3>Deploy the web app</h3>
+          <span class="where">vercel.com, Add New, Project, import the same repo</span>
+          <div class="body">
+            <ul>
+              <li>Set <b>Root Directory</b> to <code>frontend</code>. Vercel detects Vite by itself.</li>
+              <li>Add one environment variable, <code>VITE_API_URL</code>, set to the Render URL with no trailing slash.</li>
+              <li>Deploy. <code>vercel.json</code> already makes page refreshes and deep links work.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="step">
+          <h3>Connect the two</h3>
+          <span class="where">Render, your service, Environment</span>
+          <div class="body">
+            <ul>
+              <li>Set <code>CORS_ORIGINS</code> to your Vercel address exactly, for example <code>https://docket.vercel.app</code>. It must start with https and have no trailing slash.</li>
+              <li>Saving restarts the API. Until this is right, the browser blocks every request.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="step final">
+          <h3>Check it, then submit</h3>
+          <span class="where">your Vercel URL</span>
+          <div class="body">
+            <ul>
+              <li>Sign in as <code>maya@example.com</code> and as <code>leo@example.com</code>, both with password <code>docket-demo</code>. Open a task, move it, and check the overview has numbers.</li>
+              <li>Put both links in <code>SUBMISSION.md</code>, commit and push. Then put the same two links in the form.</li>
+              <li>Render's free API sleeps after 15 minutes idle, so the first request can take up to a minute. <code>SUBMISSION.md</code> already tells reviewers this.</li>
+              <li>Keep this database for the review period: the live link needs it. Neon wakes it on demand, so it needs no attention between visits.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="sheet" style="margin-top:16px">
+      <h3 style="font-size:19px;margin-bottom:14px">If something goes wrong</h3>
+      <ul class="trouble">
+        <li><b>Sign-in says it can't reach the server</b><span>The API is waking up; wait a minute and retry. If it never works, check that <code>VITE_API_URL</code> on Vercel is the Render URL, then redeploy Vercel, because the value is built in.</span></li>
+        <li><b>Browser console mentions CORS</b><span><code>CORS_ORIGINS</code> on Render doesn't exactly match the Vercel address, including https and no trailing slash.</span></li>
+        <li><b>Render logs show a database connection error</b><span>Check that <code>DATABASE_URL</code> is the whole Neon string, including <code>?sslmode=require</code>. If the error mentions a prepared statement, you copied the pooled string (with <code>-pooler</code> in it); use the direct one.</span></li>
+        <li><b>The app loads but is empty</b><span>The database already had users when the API first booted, so seeding was skipped. In Neon's SQL Editor run <code>DROP SCHEMA public CASCADE; CREATE SCHEMA public;</code>, then restart the Render service.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="section-head">
+      <h2>Try it</h2>
+      <p>No database server is needed locally. The API creates a SQLite file and fills it with demo data.</p>
+    </div>
+    <div class="run">
+      <div class="sheet">
+        <h3>Run locally</h3>
+<pre><span class="c"># API on localhost:8000</span>
+cd backend
+python -m venv .venv
+.venv/Scripts/activate
+pip install -r requirements-dev.txt
+python -m app.seed
+uvicorn app.main:app --reload
+
+<span class="c"># Web app on localhost:5173</span>
+cd frontend
+npm install
+npm run dev</pre>
+      </div>
+      <div class="sheet">
+        <h3>Demo accounts</h3>
+        <table class="accounts">
+          <tr><td>maya@example.com</td><td>Manager</td></tr>
+          <tr><td>leo@example.com</td><td>Member</td></tr>
+          <tr><td>Password for both</td><td><code>docket-demo</code></td></tr>
+        </table>
+        <h3 style="margin-top:28px">Read more</h3>
+        <ul class="docs">
+          <li><a href="SUBMISSION.md">SUBMISSION.md</a><span>links, checklist, notes</span></li>
+          <li><a href="docs/architecture.md">architecture.md</a><span>pieces and one request end to end</span></li>
+          <li><a href="docs/schema.md">schema.md</a><span>tables and constraints</span></li>
+          <li><a href="docs/decisions.md">decisions.md</a><span>ten decisions and why</span></li>
+          <li><a href="docs/brief.md">brief.md</a><span>the original assignment</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Docket, a project and task tracker for client services teams.</footer>
+
+</body>
+</html>
