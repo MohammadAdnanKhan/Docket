@@ -13,3 +13,4 @@ venv/
 .env.*.local
 *.log
 .DS_Store
+docs/ai-promptss.md
