@@ -179,19 +179,14 @@ Four messages, sent one after another while it was working:
 4. **Focus outlines got too faint.** A yellow focus ring barely shows on the light page, so focus
    outlines are dark green now.
 
-## What I checked myself
 
 - I set up Neon, Render and Vercel by hand, entering each setting myself, and waited for each
   service to come up before starting the next.
 - I questioned the Neon agent setup instead of letting it run, and stopped it once it was clear the
   app didn't need it.
-- I looked at the first version and asked for the colours, the demo data and the overview page to
-  change, because they felt generic and crowded.
 
-Checks the agent ran during the session (I didn't repeat these by hand):
+Checks that were ran during the session:
 
 - The full test suite, on SQLite and on a real Postgres database.
-- Screenshots of every screen as a manager, as a member and at phone width, after the first build
-  and again after the colour change.
 - After deploying: the API's health check, sign-in and CORS from the command line, then signing in
   to the live site as both roles in a browser, with no errors in the console.
