@@ -60,16 +60,6 @@ It then built the backend first, tested it, built the frontend, and reviewed rea
 
 ## An overview page (`about.html`)
 
-### Prompts
-
-> make a html file seperately in root folder telling what it does what is the project about, what
-> it does, what features we have, core requirements etc too
-
-Sent while it was still working on that one:
-
-> and also how to deploy? what database to use for deployment? tell based on core requirements the
-> form wants repo link and live website link add this too in html file
-
 ### What I got
 
 A standalone page in the app's style: the problem, what each role can do, the ten goals, a diagram
@@ -83,34 +73,6 @@ On a phone, the deploy steps ran off the edge of the screen because a table of s
 wide. Its cells now stack on small screens.
 
 ## Deploying (Neon, Render, Vercel)
-
-### Prompts, in order
-
-> i want to deploy and use neon database cloud server tell me what to do
-
-Then I pasted Neon's two connection strings, direct and pooled. They aren't copied here because
-they contain the database password.
-
-> Set up your agent to work with Neon using the instructions at https://neon.com/prompts/agent-setup.md
-
-> now what to do
-
-> Fetch the Neon skill from https://neon.com/.well-known/agent-skills/neon/SKILL.md and follow its
-> instructions. Check whether Neon agent skills and the Neon MCP server are already installed for
-> this project, install anything missing, preserve my existing configuration, and summarize every
-> change you make.
-
-I stopped that one partway, then asked:
-
-> can it work without doing these things? if i deploy?
-
-> i pushed all to github, now what to do
-
-After that I pasted Render's setup screen and answered `cors = *` when it came to `CORS_ORIGINS`,
-pasted Render's status pages as the service came up, pasted Vercel's import screen, asked
-`give env var`, and finally sent the live address to be checked.
-
-### What I got
 
 Help with each screen as I reached it, and a check at each stage before moving on. The tables and
 demo data were created on Neon and tested before Render was set up. Once Render was live, the API's
@@ -134,26 +96,8 @@ a real browser.
 
 ## Filling in the submission docs
 
-> fill sections that are supposed to be filled
-> fill like a human does
-
 The time figures in `plan.md` and `SUBMISSION.md` come from timestamps in the session log rather
 than from memory, and this file was brought up to date with the prompts above.
-
-## A second pass on the look and the demo data
-
-### Prompts
-
-Four messages, sent one after another while it was working:
-
-> change the color scheme, make a better one, not aish look
-
-> also the data already there is so aish and so many foreign complicated names and details which
-> looks overwhelming
-
-> also there is so much data, we can remove some
-
-> also update the about html file telling what all our app does, humanzied language, not aish
 
 ### What I got
 
