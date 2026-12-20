@@ -9,7 +9,6 @@ const DEMO = [
   { label: "Member", email: "tom@example.com" },
 ];
 const DEMO_PASSWORD = "docket-demo";
-
 export default function Login() {
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");

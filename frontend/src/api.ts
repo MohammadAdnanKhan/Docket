@@ -4,7 +4,7 @@
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
 
 export type Role = "manager" | "member";
-export type Status = "backlog" | "in_progress" | "in_review" | "done" | "blocked";
+export type Status = "backlog" | "in_progress" | "in_review" | "done" | "blocked" ;
 
 export interface User {
   id: number;

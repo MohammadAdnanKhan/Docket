@@ -15,7 +15,6 @@ export const PRIORITY_LABEL = ["Low", "Medium", "High", "Urgent"];
 const dayFmt = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
 const dayYearFmt = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
 const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
-
 /** Parse a YYYY-MM-DD date as a calendar day, not as UTC midnight. */
 export function parseDay(iso: string): Date {
   const [y, m, d] = iso.split("-").map(Number);

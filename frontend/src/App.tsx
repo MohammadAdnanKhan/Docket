@@ -13,7 +13,6 @@ export default function App() {
 
   if (loading) return <div className="boot" aria-busy="true" />;
   if (!user) return <Login />;
-
   return (
     <Routes>
       <Route element={<Shell />}>
