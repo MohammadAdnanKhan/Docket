@@ -67,8 +67,9 @@ About 3 hours, over two days.
 - **9 December, about 1 hour.** Deploying to Neon, Render and Vercel and checking the live site.
   Then a second pass on the look: new colours, smaller demo data and a plainer `about.html`.
 
-That's well under the 12-hour budget because the code came from an AI agent. The step-by-step
-breakdown is in `docs/plan.md` and every prompt is in `docs/ai-prompts.md`.
+That's well under the 12-hour budget. I used Claude Code for most of the code and spent my time
+on review, changes and deployment. The breakdown is in `docs/plan.md` and the prompts are in
+`docs/ai-prompts.md`.
 
 ## What would you do next, with another 12 hours?
 
